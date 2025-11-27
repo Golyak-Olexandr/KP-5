@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f0f4f8;
+    overflow-wrap: break-word;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+h2, h3 {
+    margin-top: 0;
+    color: #004a91;
+}
+
+.block {
+    padding: 15px 20px;
+    border: none;
+    min-height: auto;
+}
+
+.block-1 {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #00579D;
+    color: white;
+}
+.block-1 h2 {
+    color: white;
+    margin-bottom: 0;
+}
+
+.main-content {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+}
+
+.left-col {
+    grid-column: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+}
+
+.block-2, .block-5 {
+    flex-grow: 1;
+    background-color: #ffffff;
+}
+
+.block-3 {
+    grid-column: 2 / 3;
+    background-color: #fafcff;
+}
+
+.block-4 {
+    grid-column: 3 / 4;
+    background-color: #ffffff;
+    border-left: 1px solid #ddd;
+    font-size: 0.9em;
+    text-align: right;
+}
+
+.block-6 {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #004a91;
+    color: #cce0ff;
+    font-size: 0.9em;
+    padding: 20px;
+}
+
+.box {
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.box-x {
+    background-color: #FFC107;
+    color: #00579D;
+    padding: 10px 20px;
+    border: none;
+}
+.box-x:hover {
+    background-color: #ffd900;
+}
+
+.box-y {
+    background-color: transparent;
+    border: 1px solid #cce0ff;
+    color: white;
+    padding: 5px 10px;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.nav-menu li {
+    margin-bottom: 10px;
+}
+.nav-menu a {
+    text-decoration: none;
+    color: #00579D;
+    font-weight: 500;
+}
+.nav-menu a:hover {
+    text-decoration: underline;
+}
+
+.route-title {
+    border-bottom: 2px solid #00579D;
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+.route-title:first-of-type {
+    margin-top: 0;
+}
+
+.train-item {
+    background-color: #ffffff;
+    border: 1px solid #d8e2ec;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.train-info .train-number {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #004a91;
+}
+.train-info .train-route {
+    display: block;
+    font-size: 0.9em;
+    color: #555;
+}
+.train-time {
+    font-size: 1.1em;
+}
+.train-time .time-departure, .train-time .time-arrival {
+    font-weight: bold;
+}
+.train-time .time-arrow {
+    color: #00579D;
+    font-weight: bold;
+    margin: 0 10px;
+}
+.train-duration {
+    font-size: 0.9em;
+    color: #333;
+    background: #f0f4f8;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    .left-col,
+    .block-3,
+    .block-4 {
+        grid-column: 1 / -1;
+    }
+    .left-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+    .block-1 h2 {
+        font-size: 1.2em;
+    }
+    .box-x {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    .train-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+    }
+    .train-time {
+        margin: 10px 0;
+        font-size: 1em;
+    }
+    .train-info .train-number {
+        font-size: 1.1em;
+    }
+    .block-4 {
+        display: none;
+    }
+    .block-6 {
+        font-size: 0.8em;
+    }
+}
